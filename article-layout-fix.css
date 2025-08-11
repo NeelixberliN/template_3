@@ -1,0 +1,225 @@
+/* NeelixberliN Artikel Layout Fix */
+
+/* Basis Container für alle Seiten */
+.site-main,
+.content-area,
+.post-content,
+.entry-content,
+article {
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* Haupt-Container */
+.container,
+.content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* Artikel-spezifische Fixes */
+.single-post .content,
+.single-post .post-content,
+.single-post .entry-content {
+    max-width: 100%;
+    width: 100%;
+    overflow-x: hidden;
+    word-wrap: break-word;
+    box-sizing: border-box;
+}
+
+/* Bilder und Medien responsive machen */
+.entry-content img,
+.post-content img,
+article img {
+    max-width: 100% !important;
+    height: auto !important;
+    width: auto !important;
+    box-sizing: border-box;
+}
+
+/* WordPress Bildblöcke */
+.wp-block-image,
+.wp-block-media-text,
+.wp-block-gallery {
+    max-width: 100% !important;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Tabellen responsive */
+.entry-content table,
+.post-content table {
+    max-width: 100%;
+    overflow-x: auto;
+    display: block;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+/* Listen und Absätze */
+.entry-content p,
+.entry-content ul,
+.entry-content ol,
+.entry-content blockquote {
+    max-width: 100%;
+    word-wrap: break-word;
+    box-sizing: border-box;
+}
+
+/* Code-Blöcke */
+.entry-content pre,
+.entry-content code {
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    box-sizing: border-box;
+}
+
+/* Spezielle WordPress Blöcke */
+.wp-block-columns,
+.wp-block-column {
+    max-width: 100% !important;
+    box-sizing: border-box;
+}
+
+/* Eingebettete Inhalte */
+.wp-block-embed,
+.entry-content iframe,
+.entry-content embed,
+.entry-content object {
+    max-width: 100% !important;
+    box-sizing: border-box;
+}
+
+/* Flexbox Container Fix */
+.entry-content .wp-block-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.entry-content .wp-block-column {
+    flex: 1;
+    min-width: 280px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .container,
+    .content-wrapper {
+        padding: 0 15px;
+    }
+    
+    .entry-content .wp-block-columns {
+        flex-direction: column;
+    }
+    
+    .entry-content .wp-block-column {
+        width: 100%;
+        min-width: auto;
+    }
+    
+    /* Schriftgröße anpassen */
+    .entry-content {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+    
+    /* Bilder auf Mobile */
+    .entry-content img {
+        width: 100% !important;
+        height: auto !important;
+    }
+}
+
+/* Sehr kleine Bildschirme */
+@media (max-width: 480px) {
+    .container,
+    .content-wrapper {
+        padding: 0 10px;
+    }
+    
+    .entry-content {
+        font-size: 14px;
+    }
+    
+    /* Tabellen auf sehr kleinen Bildschirmen */
+    .entry-content table {
+        font-size: 12px;
+    }
+}
+
+/* Fix für überbreite Elemente */
+* {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Spezifischer Fix für das Body Element */
+body {
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+
+/* Header und Footer auch einbeziehen */
+.site-header,
+.site-footer {
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* Navigation */
+.main-navigation,
+.site-navigation {
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* Sidebar */
+.sidebar,
+.widget-area {
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* Content Layout Fix */
+.content-area {
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+}
+
+@media (min-width: 769px) {
+    .content-area {
+        flex-direction: row;
+        gap: 30px;
+    }
+    
+    .site-main {
+        flex: 2;
+    }
+    
+    .sidebar {
+        flex: 1;
+        max-width: 300px;
+    }
+}
+
+/* Debugging Hilfe - entfernen Sie diese Regeln nach dem Fix */
+/*
+.debug-width {
+    outline: 2px solid red !important;
+}
+
+.debug-width * {
+    outline: 1px solid blue !important;
+}
+*/

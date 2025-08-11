@@ -1,0 +1,1194 @@
+/*
+Theme Name: NeelixberliN
+Description: KI-gestützte Suchtberatung mit revolutionärem Design
+Version: 2025.1.0
+Author: NeelixberliN
+Text Domain: neelixberlin
+Tags: health, ai, counseling, responsive, accessibility-ready
+Requires at least: 5.0
+Tested up to: 6.4
+Requires PHP: 7.4
+License: GPL v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+*/
+
+/* HEADER CSS FIX - Füge das in style.css ganz oben hinzu */
+
+/* Header Fix für Desktop "ausgefahren" Problem */
+.header-2025 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-fixed, 1030);
+    background: var(--glass-bg, rgba(255, 255, 255, 0.1));
+    backdrop-filter: var(--glass-blur, blur(20px));
+    -webkit-backdrop-filter: var(--glass-blur, blur(20px));
+    border-bottom: 1px solid var(--glass-border, rgba(255, 255, 255, 0.18));
+    padding: 12px 20px;
+    transition: all 0.3s var(--ease-out, cubic-bezier(0, 0, 0.2, 1));
+    /* FIX: Verhindere Overflow */
+    overflow: hidden;
+    max-height: 80px;
+    box-sizing: border-box;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    /* FIX: Verhindere Flex-Overflow */
+    min-width: 0;
+    flex-wrap: nowrap;
+}
+
+/* Logo Fix */
+.logo-2025 {
+    font-size: 24px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--text-primary, #2c2c54), var(--accent, #00d4ff));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+    text-decoration: none;
+    /* FIX: Verhindere Shrinking */
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* Smart Search Fix */
+.smart-search {
+    position: relative;
+    flex: 1;
+    max-width: 400px;
+    margin: 0 20px;
+    /* FIX: Verhindere Overflow */
+    min-width: 200px;
+}
+
+/* Desktop Navigation Fix */
+.main-navigation {
+    display: none; /* Standardmäßig versteckt */
+    /* FIX: Verhindere Shrinking */
+    flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+    .main-navigation {
+        display: block;
+    }
+    
+    .menu-toggle {
+        display: none;
+    }
+}
+
+/* Menu Toggle Fix */
+.menu-toggle {
+    display: block;
+    background: var(--glass-bg, rgba(255, 255, 255, 0.1));
+    backdrop-filter: var(--glass-blur, blur(20px));
+    -webkit-backdrop-filter: var(--glass-blur, blur(20px));
+    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.18));
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out, cubic-bezier(0, 0, 0.2, 1));
+    /* FIX: Verhindere Shrinking */
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* Search Input Fix */
+.search-input {
+    width: 100%;
+    padding: 12px 50px 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background: var(--glass-bg, rgba(255, 255, 255, 0.1));
+    backdrop-filter: var(--glass-blur, blur(20px));
+    -webkit-backdrop-filter: var(--glass-blur, blur(20px));
+    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.18));
+    font-size: 16px;
+    color: var(--text-primary, #2c2c54);
+    transition: all 0.3s var(--ease-out, cubic-bezier(0, 0, 0.2, 1));
+    /* FIX: Box-sizing */
+    box-sizing: border-box;
+}
+
+/* Main Content Padding Fix */
+.main-content {
+    padding-top: 100px; /* Erhöht für mehr Abstand */
+    min-height: calc(100vh - 100px);
+}
+
+/* Admin Bar Compatibility */
+.admin-bar .header-2025 {
+    top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+    .admin-bar .header-2025 {
+        top: 46px;
+    }
+}
+
+/* Mobile Responsive Fixes */
+@media (max-width: 768px) {
+    .header-2025 {
+        padding: 8px 15px;
+        max-height: 70px;
+    }
+    
+    .smart-search {
+        max-width: 180px;
+        margin: 0 10px;
+        min-width: 120px;
+    }
+    
+    .search-input {
+        font-size: 14px;
+        padding: 8px 35px 8px 15px;
+    }
+    
+    .logo-2025 {
+        font-size: 20px;
+    }
+    
+    .main-content {
+        padding-top: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-content {
+        padding: 0 10px;
+    }
+    
+    .smart-search {
+        max-width: 140px;
+        margin: 0 5px;
+        min-width: 100px;
+    }
+    
+    .logo-2025 {
+        font-size: 18px;
+    }
+}
+
+/* Fullscreen Menu Fix */
+.fullscreen-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--glass-bg, rgba(255, 255, 255, 0.1));
+    backdrop-filter: var(--glass-blur, blur(20px));
+    -webkit-backdrop-filter: var(--glass-blur, blur(20px));
+    z-index: calc(var(--z-fixed, 1030) + 1);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s var(--ease-out, cubic-bezier(0, 0, 0.2, 1));
+    /* FIX: Prevent scrolling issues */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.fullscreen-menu.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Performance: Prevent reflow/repaint */
+.header-2025,
+.header-content,
+.logo-2025,
+.smart-search,
+.search-input {
+    will-change: auto;
+    contain: layout style;
+}
+
+/* Search Suggestions Position Fix */
+.search-suggestions {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.18));
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    /* FIX: Box shadow for better visibility */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.search-suggestions.show {
+    display: block;
+}
+
+/* Crisis Banner Position Fix für Desktop */
+.crisis-banner {
+    position: fixed;
+    top: -100px;
+    left: 20px;
+    right: 20px;
+    background: var(--danger, #ff4757);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(255, 71, 87, 0.3);
+    z-index: calc(var(--z-fixed, 1030) + 2);
+    transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-align: center;
+    /* FIX: Max width für Desktop */
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.crisis-banner.show {
+    top: 100px;
+}
+
+/* Desktop: Crisis banner positioning */
+@media (min-width: 769px) {
+    .crisis-banner {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: calc(100% - 40px);
+        max-width: 600px;
+    }
+    
+    .crisis-banner.show {
+        top: 120px;
+    }
+}
+
+/* Force hide when aria-hidden="true" */
+.crisis-banner[aria-hidden="true"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    top: -200px !important;
+}
+
+/* ==========================================================================
+   CSS CUSTOM PROPERTIES (VARIABLES)
+   ========================================================================== */
+
+:root {
+    /* Colors */
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    --glass-blur: blur(20px);
+    --accent: #00d4ff;
+    --danger: #ff4757;
+    --success: #2ed573;
+    --text-primary: #2c2c54;
+    
+    /* Spacing */
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    
+    /* Border Radius */
+    --radius-lg: 0.75rem;
+    
+    /* Animations */
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    
+    /* Z-Index */
+    --z-fixed: 1030;
+}
+
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background: var(--primary-gradient);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION
+   ========================================================================== */
+
+.header-2025 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-fixed);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 12px 20px;
+    transition: all 0.3s var(--ease-out);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo-2025 {
+    font-size: 24px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--text-primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+    text-decoration: none;
+}
+
+/* Smart Search */
+.smart-search {
+    position: relative;
+    flex: 1;
+    max-width: 400px;
+    margin: 0 20px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 50px 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    font-size: 16px;
+    color: var(--text-primary);
+    transition: all 0.3s var(--ease-out);
+}
+
+.search-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.3);
+    transform: scale(1.02);
+}
+
+.search-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    opacity: 0.7;
+}
+
+/* Menu Toggle */
+.menu-toggle {
+    display: none;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out);
+}
+
+.menu-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   MAIN CONTENT
+   ========================================================================== */
+
+.main-content {
+    padding-top: 80px;
+    min-height: calc(100vh - 80px);
+}
+
+.site-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+}
+
+/* ==========================================================================
+   GLASSMORPHISM COMPONENTS
+   ========================================================================== */
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    transition: all 0.3s var(--ease-out);
+}
+
+.glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   FLOATING ACTION BUTTON
+   ========================================================================== */
+
+.fab-menu {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: calc(var(--z-fixed) - 1);
+}
+
+.fab-main {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--danger), #ee5a24);
+    box-shadow: 0 8px 32px rgba(238, 90, 36, 0.4);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+}
+
+.fab-main:hover {
+    transform: scale(1.1) rotate(180deg);
+}
+
+.fab-options {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s var(--ease-out);
+}
+
+.fab-menu.open .fab-options {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.fab-item {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.3s var(--ease-out);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fab-item:hover {
+    transform: scale(1.2);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   FULLSCREEN MENU
+   ========================================================================== */
+
+.fullscreen-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    z-index: calc(var(--z-fixed) + 1);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s var(--ease-out);
+}
+
+.fullscreen-menu.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.menu-content {
+    padding: 100px 30px 30px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.menu-section {
+    margin-bottom: 40px;
+}
+
+.menu-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+.menu-item {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 20px 15px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: all 0.3s var(--ease-out);
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.2);
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.menu-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.menu-label {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+/* ==========================================================================
+   CRISIS BANNER
+   ========================================================================== */
+
+.crisis-banner {
+    position: fixed;
+    top: -100px;
+    left: 20px;
+    right: 20px;
+    background: var(--danger);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(255, 71, 87, 0.3);
+    z-index: calc(var(--z-fixed) + 2);
+    transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-align: center;
+}
+
+.crisis-banner.show {
+    top: 100px;
+}
+
+.crisis-text {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.crisis-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.crisis-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out);
+    text-decoration: none;
+}
+
+.crisis-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+    text-decoration: none;
+    color: white;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+}
+
+h1 { font-size: clamp(2rem, 4vw, 3.5rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
+h3 { font-size: clamp(1.25rem, 2.5vw, 2rem); }
+
+p {
+    margin-bottom: var(--space-4);
+    color: rgba(44, 44, 84, 0.8);
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.2s var(--ease-out);
+}
+
+a:hover {
+    color: var(--text-primary);
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out);
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.4);
+    text-decoration: none;
+    color: white;
+}
+
+/* ==========================================================================
+   POSTS & CONTENT
+   ========================================================================== */
+
+.post-item,
+.article-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    margin-bottom: var(--space-6);
+    transition: all 0.3s var(--ease-out);
+}
+
+.post-item:hover,
+.article-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.entry-title {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-4);
+}
+
+.entry-title a {
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.entry-title a:hover {
+    color: var(--accent);
+}
+
+.entry-meta {
+    display: flex;
+    gap: 15px;
+    margin-bottom: var(--space-4);
+    font-size: 0.875rem;
+    color: rgba(44, 44, 84, 0.6);
+    flex-wrap: wrap;
+}
+
+.entry-content,
+.entry-summary {
+    margin-bottom: var(--space-4);
+    line-height: 1.7;
+}
+
+.read-more-link {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.read-more-link:hover {
+    color: var(--text-primary);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .header-content {
+        padding: 0 15px;
+    }
+    
+    .smart-search {
+        max-width: 200px;
+        margin: 0 10px;
+    }
+    
+    .search-input {
+        font-size: 14px;
+        padding: 10px 40px 10px 15px;
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+    
+    .main-navigation {
+        display: none;
+    }
+    
+    .fab-menu {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 12px;
+    }
+    
+    .crisis-banner {
+        left: 10px;
+        right: 10px;
+        top: 90px;
+    }
+    
+    .crisis-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-2025 {
+        padding: 8px 15px;
+    }
+    
+    .logo-2025 {
+        font-size: 20px;
+    }
+    
+    .smart-search {
+        max-width: 150px;
+        margin: 0 5px;
+    }
+    
+    .menu-content {
+        padding: 80px 20px 20px;
+    }
+    
+    .menu-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    
+    .menu-item {
+        padding: 15px 10px;
+    }
+}
+
+/* ==========================================================================
+   WORDPRESS SPECIFIC
+   ========================================================================== */
+
+/* Admin bar compatibility */
+.admin-bar .header-2025 {
+    top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+    .admin-bar .header-2025 {
+        top: 46px;
+    }
+}
+
+/* Comments */
+.comments-area {
+    margin-top: var(--space-8);
+    padding: var(--space-6);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+}
+
+/* Widgets */
+.widget {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    margin-bottom: var(--space-6);
+}
+
+/* Footer */
+.site-footer {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border-top: 1px solid var(--glass-border);
+    padding: var(--space-8) 0;
+    margin-top: var(--space-8);
+    text-align: center;
+}
+
+/* ==========================================================================
+   UTILITY CLASSES
+   ========================================================================== */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: var(--text-primary);
+    color: white;
+    padding: 8px;
+    text-decoration: none;
+    border-radius: 4px;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 6px;
+}
+
+/* Loading states */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Animation utilities */
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    :root {
+        --glass-bg: rgba(255, 255, 255, 0.9);
+        --glass-border: rgba(0, 0, 0, 0.8);
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* NeelixberliN Desktop Navigation sichtbar machen */
+
+@media screen and (min-width: 769px) {
+    
+    /* Navigation Container erstellen falls nicht vorhanden */
+    .site-header::after {
+        content: '';
+        display: block;
+        clear: both;
+    }
+    
+    /* Versteckte Navigation wieder anzeigen */
+    .site-header nav,
+    .site-header .navigation,
+    .site-header .main-navigation,
+    .site-header .primary-navigation,
+    .site-header .nav-menu,
+    .site-header ul,
+    .site-header .menu {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: auto !important;
+        height: auto !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        z-index: auto !important;
+        transform: none !important;
+        list-style: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 15px !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+    }
+    
+    /* Navigation Items stylen */
+    .site-header nav li,
+    .site-header .navigation li,
+    .site-header .nav-menu li,
+    .site-header ul li,
+    .site-header .menu li {
+        display: inline-block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none !important;
+    }
+    
+    /* Navigation Links als moderne Buttons */
+    .site-header nav a,
+    .site-header .navigation a,
+    .site-header .nav-menu a,
+    .site-header ul a,
+    .site-header .menu a {
+        display: inline-block !important;
+        padding: 10px 20px !important;
+        background: rgba(255, 255, 255, 0.2) !important;
+        backdrop-filter: blur(10px) !important;
+        border-radius: 20px !important;
+        color: #1a1a2e !important;
+        text-decoration: none !important;
+        font-weight: 600 !important;
+        font-size: 14px !important;
+        transition: all 0.3s ease !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        white-space: nowrap !important;
+        text-align: center !important;
+    }
+    
+    .site-header nav a:hover,
+    .site-header .navigation a:hover,
+    .site-header .nav-menu a:hover,
+    .site-header ul a:hover,
+    .site-header .menu a:hover {
+        background: rgba(255, 255, 255, 0.9) !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+        color: #00ccff !important;
+    }
+    
+    /* Falls Navigation immer noch nicht sichtbar - Fallback erstellen */
+    .site-header {
+        position: relative;
+    }
+    
+    .site-header::before {
+        content: 'Startseite Beiträge News KI-Tools Drogenlexikon Angehörige Hub';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        gap: 15px;
+        z-index: 100;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    /* Fallback Navigation aktivieren wenn normale Navigation fehlt */
+    .site-header:not(:has(nav)):not(:has(.navigation)):not(:has(.nav-menu))::before,
+    .site-header:not(:has(nav a)):not(:has(.navigation a)):not(:has(.nav-menu a))::before {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    
+    /* Oder explizite Navigation erstellen */
+    .desktop-nav-fallback {
+        display: flex !important;
+        gap: 15px !important;
+        justify-content: center !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        margin: 20px 0 !important;
+        padding: 0 20px !important;
+    }
+    
+    .desktop-nav-fallback a {
+        display: inline-block !important;
+        padding: 10px 20px !important;
+        background: rgba(255, 255, 255, 0.2) !important;
+        backdrop-filter: blur(10px) !important;
+        border-radius: 20px !important;
+        color: #1a1a2e !important;
+        text-decoration: none !important;
+        font-weight: 600 !important;
+        font-size: 14px !important;
+        transition: all 0.3s ease !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    }
+    
+    .desktop-nav-fallback a:hover {
+        background: rgba(255, 255, 255, 0.9) !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+        color: #00ccff !important;
+    }
+    
+    /* Spezifische Selektoren für verschiedene Theme-Strukturen */
+    .header-navigation,
+    .site-navigation,
+    .primary-menu,
+    .main-menu,
+    #site-navigation,
+    #primary-menu,
+    .navbar,
+    .nav-bar {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    
+    /* WordPress Standard Menu Classes */
+    .menu-primary-container,
+    .menu-main-container,
+    .menu-header-container {
+        display: block !important;
+        visibility: visible !important;
+    }
+    
+    /* Custom Menu IDs */
+    #menu-primary,
+    #menu-main,
+    #menu-header,
+    #menu-navigation {
+        display: flex !important;
+        visibility: visible !important;
+        list-style: none !important;
+        gap: 15px !important;
+    }
+    
+    /* Debug: Alle versteckten Elemente im Header anzeigen */
+    .site-header * {
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    
+    .site-header [style*="display: none"],
+    .site-header [style*="visibility: hidden"],
+    .site-header [style*="opacity: 0"] {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+}
+
+/* Responsive Anpassung */
+@media screen and (max-width: 1024px) {
+    .desktop-nav-fallback {
+        gap: 10px !important;
+    }
+    
+    .desktop-nav-fallback a,
+    .site-header nav a,
+    .site-header .nav-menu a {
+        padding: 8px 15px !important;
+        font-size: 13px !important;
+    }
+}
+/* Navigation Fix - am Ende der style.css einfügen */
+@media screen and (min-width: 769px) {
+    .desktop-nav-injected .nav-btn {
+        list-style: none !important;
+        background-image: none !important;
+        text-indent: 0 !important;
+        padding: 12px 24px !important;
+    }
+    
+    .desktop-nav-injected::before,
+    .desktop-nav-injected *::before {
+        content: none !important;
+        display: none !important;
+    }
+}
